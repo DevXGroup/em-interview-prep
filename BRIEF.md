@@ -1,3 +1,8 @@
+---
+oneLiner: "Free study site for software engineering interviews at big tech"
+category: website
+status: active
+---
 # SWE Interview Prep
 
 Live: https://interviewprep.devxgroup.io · Repo: DevXGroup/em-interview-prep · Owner: Max Sheikhizadeh
