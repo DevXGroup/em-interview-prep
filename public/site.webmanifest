@@ -1,7 +1,7 @@
 {
-  "name": "EM Interview Mastery",
-  "short_name": "EM Mastery",
-  "description": "Free Engineering Manager interview prep: behavioral, system design, coding, leadership, and per-company loops.",
+  "name": "SWE Interview Prep",
+  "short_name": "SWE Interview Prep",
+  "description": "Free interview lessons and practice for software engineers and engineering managers.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f9fb",
