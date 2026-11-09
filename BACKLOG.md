@@ -2,9 +2,14 @@
 project: em-interview-prep
 name: Interview Prep
 status: live
-updated: 2026-09-12
+updated: 2026-11-09
 health: active
 todos:
+  - id: route-metadata-canonicals
+    priority: P1
+    title: "Review and publish route-specific canonical metadata"
+    why: "The live sitemap pages currently canonicalize to the homepage. A local fix passed build and rendered checks for all 19 sitemap URLs and is committed locally, waiting for review before publication."
+    owner: claude
   - id: concepts-deep-dive-track
     priority: P2
     title: "Concepts deep-dive track (caching, consistency/CAP, queues, indexing, concurrency, networking) framed as interview questions"
@@ -43,4 +48,4 @@ Machine-readable state is the front matter above; the dashboard reads that.
 
 ## Where things stand
 
-Live at `interviewprep.devxgroup.io`. The 2026-09-12 pass touched every route; BRIEF.md carries the summary and docs/DECISIONS.md the deliberate choices. The one open engineering item is the Next.js major upgrade, kept separate so it can be verified on its own.
+Live at `interviewprep.devxgroup.io`. A locally committed route metadata fix gives all 19 sitemap URLs self-canonicals and distinct titles; build and rendered checks pass. It is awaiting review and remains unpublished. The Next.js major upgrade is still open and separate.
