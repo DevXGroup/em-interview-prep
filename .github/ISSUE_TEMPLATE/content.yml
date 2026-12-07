@@ -1,0 +1,22 @@
+name: Content fix or new question
+description: Wrong answer, outdated fact, or a question we should add
+labels: [content]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+      placeholder: https://interviewprep.devxgroup.io/system-design
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source (link)
+      description: Required for company facts and numbers

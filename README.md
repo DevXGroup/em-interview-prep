@@ -1,151 +1,99 @@
+<div align="center">
+
 # SWE Interview Prep
 
-A free, open-source study tool for Engineering Manager and SDM interview loops at Meta, Amazon, Apple, Netflix, Google and Microsoft. Six topic tracks, an eight-week roadmap, six per-company guides, quizzes, and three "around the loop" pages (mock loop day, negotiation, debrief). Progress lives in the reader's browser. No account, no server.
+**The software engineering interview class, in order.**
 
-Live: https://interviewprep.devxgroup.io
+A free, open-source study site for software engineer and engineering manager interviews at Meta, Amazon, Apple, Netflix, Google and Microsoft. System design, coding, behavioral, leadership and AI, taught the way interviewers grade them. No sign-up: your progress stays in your browser.
 
-## What is inside
+[![Live site](https://img.shields.io/badge/study%20now-interviewprep.devxgroup.io-a65a2e?style=flat-square)](https://interviewprep.devxgroup.io)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![Stars](https://img.shields.io/github/stars/DevXGroup/em-interview-prep?style=flat-square)](https://github.com/DevXGroup/em-interview-prep/stargazers)
 
-| Track / page | Route | Contains |
-|---|---|---|
-| Behavioral | `/behavioral` | 16 STAR questions (weak/borderline/strong answer tiers), Amazon's 16 Leadership Principles with example hooks |
-| System Design | `/system-design` | 11 manager-level scenarios, each with a request-flow diagram and a scoring rubric |
-| Coding | `/coding` | 10 DSA patterns, 9 core data structures, a Big-O reference chart, an algorithm visualizer, plus 3 JS, 4 TS and 5 React concept cards |
-| Coding challenges | `/coding/challenges` | 16 challenges |
-| Coding SDM guide | `/coding/sdm-guide` | Manager-track guidance for the coding round |
-| Technical Leadership | `/technical-leadership` | 21 items: tech debt, ADRs, make vs buy, on-call, incident stepper |
-| Team Management | `/team-management` | 20 items: hiring rubrics, performance conversations, 1:1s, career ladders |
-| AI Interview | `/ai-interview` | 17 answered questions (agents, evaluation, cost and latency, team policy) and 19 key concepts, current to 2026 models |
-| Companies | `/companies/[company]` | 6 company profiles (Amazon, Meta, Google, Apple, Netflix, Microsoft): loop timeline, compensation medians, top questions |
-| Roadmap | `/roadmap` | 8-week plan, 43 daily tasks, ticked independently of topic coverage |
-| Negotiation | `/negotiation` | Offer calculator and negotiation guide |
-| Mock Loop | `/mock-loop` | A timed mock interview day with a score sheet |
-| Debrief | `/debrief` | A structured post-interview debrief workbench |
-| Quizzes | (embedded per track) | 14 behavioral, 12 system design, 12 coding, 11 team management, 11 technical leadership, 12 AI interview questions |
+[**Start studying**](https://interviewprep.devxgroup.io) · [Run it locally](#run-it-locally) · [What's inside](#whats-inside) · [Contribute](CONTRIBUTING.md)
 
-Counts above come from reading the id and question arrays in `src/data/` directly, not from comments or prior documentation.
+<img src="docs/readme/01-hero.png" alt="SWE Interview Prep home page: 'The software engineering interview class, in order', with the eight-week plan button and a coverage chart per track" width="100%">
 
-## How progress works
+</div>
 
-Every readable item (a question, a pattern, a challenge, a leadership topic) carries an id, listed in `src/data/tracks.ts` as that track's `itemIds`. A `CoveredToggle` button (`src/components/CoveredToggle.tsx`) sits at the end of the item and calls `toggleCovered(track, itemId)` on the Zustand store in `src/store/progressStore.ts`.
+## Why this exists
 
-The store persists one key, `interview-prep-progress`, to `localStorage` (via `zustand/middleware`'s `persist`) and holds two things: `covered` (item ids marked per track) and `quizResults` (pass/fail per quiz). `useCoveredCount` filters a track's covered ids against that track's current `itemIds`, so a renamed or removed item can never inflate a count (docs/DECISIONS.md D-001). `ProgressTracker` (the home page coverage panel) reads this store directly and renders a bar per track plus an overall percentage; nothing is computed on a server.
+Interview prep is scattered across 40 tabs, paid courses and old blog posts. This puts the whole loop in one place, in the order you should study it, and shows you which topics you have not covered yet.
 
-Roadmap task ticks on `/roadmap` are deliberately not part of this store. They read and write a separate `localStorage` key, `roadmap-progress` (docs/DECISIONS.md D-004), so finishing a study-plan chore never counts as covering a topic. Both keys stay entirely in the browser: no network call writes progress anywhere, and clearing site data resets both.
+## What's inside
 
-## Design system
-
-The app runs on "Evening Desk," a token set defined in `tailwind.config.ts`: `ink` (a near-neutral OKLCH ramp for surfaces and text, light and dark), `clay` (the single accent, used only for primary actions and current state), `teal` (charts and informational chips), and `moss`/`amber`/`rust` for success, caution and error/hard semantics respectively. `src/app/globals.css` layers a small component vocabulary on top so every page reads as one system rather than a pile of ad hoc classes: `.surface-card` for the one card style, `.page-shell` for the shared content width, `.btn-primary`/`.btn-secondary` for actions, `.chip` for tags, and `.prose-column` for long-form reading. The sticky nav keeps the app's only backdrop blur, on a 95% opaque surface (docs/DECISIONS.md D-003); nothing else in the app blurs.
-
-Motion is Framer Motion throughout: state changes (a toggle marked covered, a coverage bar filling) animate; page load does not choreograph anything, in keeping with PRODUCT.md's "motion reports state changes" principle. `globals.css` includes a `prefers-reduced-motion: reduce` block that collapses all animation and transition durations to near zero and turns off smooth scrolling, and components that animate on mount (`CoveredToggle`, `ProgressTracker`, `LoopTimeline`) read `useReducedMotion()` from Framer Motion and skip their initial transform when it is set.
-
-## How to add content
-
-Each track's questions, scenarios or items live in their own module under `src/data/tracks/` (for example `behavioral.ts`, `system-design.ts`, `team.ts`). Adding an item there and giving it an `id` is enough: `src/data/tracks.ts` re-exports each module's `*ItemIds` array as that track's `itemIds`, which both the coverage chart's totals and the `CoveredToggle` wiring read automatically, and `src/data/searchIndex.ts` builds the search index from the same data modules, so a new item is searchable without a second edit.
-
-Copy follows PRODUCT.md's voice: composed, specific, no hype, no em-dashes, written like someone who has sat on the other side of the table rather than a course landing page.
-
-Amazon content is limited to what Amazon publishes itself: amazon.jobs, aboutamazon.com, and the public Leadership Principles page. Internal performance, calibration, rating, quota, promotion or offer-approval mechanics are never described, even when third-party sites report them, because the owner is bound by confidentiality toward Amazon (docs/DECISIONS.md D-008). Every Amazon-specific claim in `src/data/companies.ts`, `src/data/tracks/team.ts`, `src/data/compensation.ts` and `src/data/negotiation.ts` either carries a comment pointing at an amazon.jobs source or stays generic.
-
-## Tech stack
-
-| Layer | Choice |
+| Track or page | What you get |
 |---|---|
-| Framework | Next.js 16.4 (App Router) |
-| UI | React 19.2 |
-| Styling | Tailwind CSS 3.4 |
-| Motion | Framer Motion 11 |
-| Icons | lucide-react |
-| State | Zustand 4.5 (with `persist` middleware) |
-| Dialogs | @radix-ui/react-dialog |
-| Utilities | clsx |
-| Analytics | @vercel/analytics |
-| Language | TypeScript 5.3 |
+| **System design** | Scenarios (URL shortener, feed, rate limiter, notifications, manager-level rollout plans), each with a request-flow diagram and a scoring rubric, plus architecture patterns and key concepts |
+| **Coding** | 10 patterns, 9 data structures, a Big-O chart, an algorithm visualizer, 16 challenges, JavaScript, TypeScript and React concept cards |
+| **Behavioral** | 16 STAR questions with weak, borderline and strong answers, plus Amazon's Leadership Principles |
+| **Technical leadership** | Tech debt, design docs, build vs buy, on-call, and a live incident drill |
+| **Team management** | Hiring, performance conversations, 1:1s and career ladders |
+| **AI interview** | 17 answered questions on models, agents, evaluation, cost and latency |
+| **Company guides** | Meta, Amazon, Apple, Netflix, Google, Microsoft: loop timeline, top questions, pay ranges with dates |
+| **8-week plan** | 43 daily tasks you can tick off |
+| **Mock loop day** | A timed interview day with a score sheet |
+| **Negotiation** | Offer calculator and a negotiation guide |
+| **Debrief** | A worksheet for right after each interview |
+| **Quizzes** | One per track, to check you really know it |
 
-Linting runs the ESLint 9 CLI (`npm run lint`) with the flat config in `eslint.config.mjs`.
+Every topic has a **Mark covered** button. The home page shows your coverage per track, so you always know what to study next.
 
-## Getting started
+<table>
+<tr>
+<td><img src="docs/readme/02-system-design.png" alt="System design track with scenario cards: URL shortener, Twitter feed, rate limiter, notification system"></td>
+<td><img src="docs/readme/05-company.png" alt="Meta company guide with the interview loop timeline"></td>
+</tr>
+</table>
+
+## Private by design
+
+No account, no server database. Progress is saved in your browser's local storage, and clearing site data resets it. The only outside call is privacy-friendly page-view analytics from Vercel.
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/DevXGroup/em-interview-prep.git
+cd em-interview-prep
 npm install
-npm run dev     # http://localhost:3000
-npm run build
-npm run start   # serve the production build
-npm run lint
+npm run dev
 ```
 
-## Project structure
+Open http://localhost:3000.
 
-```
-src/
-  app/                        # Next.js App Router routes
-    page.tsx                  # home: ranked tracks + coverage panel
-    behavioral/
-    system-design/
-    coding/
-      challenges/
-      sdm-guide/
-    technical-leadership/
-    team-management/
-    ai-interview/
-    companies/[company]/
-    roadmap/
-    negotiation/
-    mock-loop/
-    debrief/
-    globals.css
-    layout.tsx
-    sitemap.ts
-    robots.ts
-    opengraph-image.tsx
-    apple-icon.tsx
-    icon.svg
-  components/
-    brand/Mark.tsx             # the brand mark, an SVG coverage-bar icon
-    companies/LoopTimeline.tsx # proportional interview-day timeline
-    system-design/ArchitectureFlow.tsx  # request-flow diagram component
-    CoveredToggle.tsx
-    ProgressTracker.tsx
-    TrackRow.tsx
-    Navigation.tsx
-    SearchModal.tsx
-    Quiz.tsx / QuizLauncher.tsx
-    Footer.tsx
-  data/
-    tracks.ts                 # track registry, itemIds aggregation
-    tracks/                   # one module per track's content
-    quizzes/                  # one quiz module per track
-    companies.ts
-    compensation.ts
-    roadmap.ts
-    negotiation.ts
-    mockLoop.ts
-    debrief.ts
-    diagrams.ts
-    searchIndex.ts
-  store/
-    progressStore.ts           # the one localStorage-backed Zustand store
-  lib/
-    site.ts                   # SITE_URL / SITE_NAME / SITE_TAGLINE, single source
-    searchNavigation.ts
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server on port 3000 |
+| `npm run build` then `npm run start` | Production build and serve |
+| `npm run lint` | ESLint |
 
-## Fonts
+### Host your own copy
 
-IBM Plex Sans, IBM Plex Mono and Source Serif 4 are self-hosted (latin subset, SIL OFL, licenses next to the files in `src/app/fonts/`) through `next/font/local` in `src/app/layout.tsx`. The OpenGraph image reads the Source Serif woff files from the same folder. Builds never contact Google Fonts. To change a weight, add the file from the `@fontsource/<family>` package and list it in `layout.tsx`.
+It is a plain Next.js app with no backend, so it runs on Vercel, Netlify or any Node host. Change the site URL in `src/lib/site.ts`.
 
-## Deployment
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDevXGroup%2Fem-interview-prep)
 
-Deployed on Vercel. `vercel.json` sets the build/dev/install commands and a fixed response header set on every route (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy: strict-origin-when-cross-origin`). `src/lib/site.ts` holds the single `SITE_URL` constant that `src/app/sitemap.ts` and `src/app/robots.ts` both read, so the sitemap, the robots rules and any metadata that needs the site origin stay in sync from one place.
+## Built with
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3, Framer Motion, Zustand. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Design decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/new-module`)
-3. Make your changes following the existing patterns
-4. Run `npm run lint` to check for issues
-5. Submit a pull request
+New questions, better answers, fixes and new company guides are welcome. Adding a question is one edit to a data file in `src/data/tracks/`. Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick a [`good first issue`](https://github.com/DevXGroup/em-interview-prep/labels/good%20first%20issue).
+
+If this helped you land an offer, a star helps the next person find it.
 
 ## License
 
-MIT License - feel free to use this for your interview preparation!
+[MIT](LICENSE) © DevX Group LLC. Company names belong to their owners; this project is not affiliated with any of them.
+
+---
+
+<div align="center">
+
+Built by [DevX Group LLC](https://devxgroup.io/open-source), a San Diego software studio. See our other [open-source projects](https://devxgroup.io/open-source).
+
+</div>
