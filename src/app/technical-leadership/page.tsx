@@ -378,7 +378,7 @@ export default function TechnicalLeadershipPage() {
                 <MakeBuyPanel />
                 <div className="mt-6 rounded-lg bg-teal-50 p-4 dark:bg-teal-900/20">
                   <h4 className="mb-2 text-sm font-semibold text-teal-800 dark:text-teal-300">Interview tip: total cost of ownership</h4>
-                  <p className="text-sm text-teal-700 dark:text-teal-400">Always present total cost of ownership for both options. Build: development cost plus maintenance, oncall, and the opportunity cost of engineers not building product features. Buy: license plus integration, migration risk, and vendor lock-in. Many "build" decisions lose when maintenance cost is honestly accounted for. Many "buy" decisions lose when integration complexity is honestly assessed.</p>
+                  <p className="text-sm text-teal-700 dark:text-teal-400">Always present total cost of ownership for both options. Build: development cost plus maintenance, oncall, and the opportunity cost of engineers not building product features. Buy: license plus integration, migration risk, and vendor lock-in. Many &ldquo;build&rdquo; decisions lose when maintenance cost is honestly accounted for. Many &ldquo;buy&rdquo; decisions lose when integration complexity is honestly assessed.</p>
                 </div>
                 <CoveredToggle track="leadership" itemId="makebuy" className="mt-6" />
               </>
@@ -390,7 +390,7 @@ export default function TechnicalLeadershipPage() {
                 <OnCallPanel />
                 <div className="mt-6 rounded-lg bg-teal-50 p-4 dark:bg-teal-900/20">
                   <h4 className="mb-2 text-sm font-semibold text-teal-800 dark:text-teal-300">SLO and error budget in 60 seconds</h4>
-                  <p className="text-sm text-teal-700 dark:text-teal-400">A service level objective is the reliability target you commit to: "99.9% of API requests respond in under 200ms." The error budget is the acceptable failure margin. With a 99.9% SLO, you have 0.1%, about 43 minutes a month, to spend on incidents, deployments, and planned downtime. When the budget is burned: freeze new features and focus on reliability. This converts a subjective argument ("we should focus on reliability") into an objective trigger. No politics needed.</p>
+                  <p className="text-sm text-teal-700 dark:text-teal-400">A service level objective is the reliability target you commit to: &ldquo;99.9% of API requests respond in under 200ms.&rdquo; The error budget is the acceptable failure margin. With a 99.9% SLO, you have 0.1%, about 43 minutes a month, to spend on incidents, deployments, and planned downtime. When the budget is burned: freeze new features and focus on reliability. This converts a subjective argument (&ldquo;we should focus on reliability&rdquo;) into an objective trigger. No politics needed.</p>
                 </div>
                 <CoveredToggle track="leadership" itemId="oncall" className="mt-6" />
               </>

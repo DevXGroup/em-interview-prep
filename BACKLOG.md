@@ -2,7 +2,7 @@
 project: em-interview-prep
 name: Interview Prep
 status: live
-updated: 2026-09-12
+updated: 2026-12-07
 health: active
 todos:
   - id: concepts-deep-dive-track
@@ -10,10 +10,10 @@ todos:
     title: "Concepts deep-dive track (caching, consistency/CAP, queues, indexing, concurrency, networking) framed as interview questions"
     why: "Rename to SWE Interview Prep broadened the pitch to software engineers; content is still EM-heavy and needs a track that covers core CS/systems concepts the way interviewers actually ask about them."
     owner: claude
-  - id: next-15-upgrade
-    priority: P1
-    title: "Upgrade Next.js 14.2 to 15 and re-run the audit"
-    why: "npm audit flags the whole 14.x line with a critical advisory (RSC deserialization DoS, request smuggling via rewrites). Vercel hosting and zero rewrites make exposure low, but the fix is a major bump that needs its own pass with the E2E sweep."
+  - id: hooks-sync-external-store
+    priority: P3
+    title: "Move post-mount localStorage/matchMedia reads to useSyncExternalStore and restore react-hooks/set-state-in-effect to error"
+    why: "D-011 keeps the rule at warn for 7 hydration-safe effects (ThemeProvider, roadmap, ScoreSheet, DebriefWorkbench, coding, SearchModal). Clearing them lets the rule guard new code."
     owner: claude
   - id: roadmap-in-store
     priority: P3
@@ -21,6 +21,10 @@ todos:
     why: "Roadmap ticks live in their own localStorage key by design (DECISIONS D-004). Revisit only if readers ask for one reset button."
     owner: claude
 completed:
+  - id: next-15-upgrade
+    done: 2026-12-07
+    outcome: "Went straight to Next.js 16.4.6 + React 19.2.8 + eslint-config-next 16.4.6 (ESLint 9 flat config). npm audit 1 critical + 2 high -> 0. Build, lint (0 errors) and a prod-server smoke of 8 routes + OG image pass. Company page uses use(params) and 404s on unknown slugs. Stray .claude/worktrees copy and tsbuildinfo untracked."
+    docs: docs/DECISIONS.md
   - id: self-host-fonts
     done: 2026-11-28
     outcome: "EM1: fonts self-hosted via next/font/local (same families, weights, variables); OG image reads local woff files. Build passes with Google font hosts blocked."
@@ -47,4 +51,4 @@ Machine-readable state is the front matter above; the dashboard reads that.
 
 ## Where things stand
 
-Live at `interviewprep.devxgroup.io`. The 2026-09-12 pass touched every route; BRIEF.md carries the summary and docs/DECISIONS.md the deliberate choices. The one open engineering item is the Next.js major upgrade, kept separate so it can be verified on its own.
+Live at `interviewprep.devxgroup.io`. The 2026-09-12 pass touched every route; BRIEF.md carries the summary and docs/DECISIONS.md the deliberate choices. The Next.js major upgrade shipped 2026-12-07 (Next 16.4, React 19.2, audit clean); the open engineering item left is the low-priority hooks cleanup behind D-011.

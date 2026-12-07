@@ -123,6 +123,52 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     setSelectedIndex(0)
   }, [query, selectedType])
 
+  // Focus input when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 100)
+    }
+  }, [isOpen])
+
+  const highlightSection = useCallback((sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (!element) return false
+
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    element.classList.add('outline', 'outline-2', 'outline-clay-500')
+    setTimeout(() => {
+      element.classList.remove('outline', 'outline-2', 'outline-clay-500')
+    }, 2000)
+    return true
+  }, [])
+
+  const highlightSectionWhenReady = useCallback((sectionId: string, attempts = 24) => {
+    const attempt = (attemptsLeft: number) => {
+      if (highlightSection(sectionId) || attemptsLeft <= 0) return
+      window.setTimeout(() => attempt(attemptsLeft - 1), 120)
+    }
+    attempt(attempts)
+  }, [highlightSection])
+
+  const handleSelect = useCallback((item: SearchItem) => {
+    onClose()
+
+    const target = buildSearchTarget(item)
+    const needsNavigationState = hasSearchNavigationState(item)
+
+    if (item.sectionId && item.href === pathname && !needsNavigationState && highlightSection(item.sectionId)) {
+      return
+    }
+
+    router.push(target)
+
+    if (item.sectionId) {
+      window.setTimeout(() => {
+        highlightSectionWhenReady(item.sectionId!)
+      }, 80)
+    }
+  }, [highlightSection, highlightSectionWhenReady, onClose, pathname, router])
+
   // Handle keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -150,55 +196,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, filteredResults, selectedIndex, onClose])
-
-  // Focus input when modal opens
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100)
-    }
-  }, [isOpen])
-
-  const highlightSection = useCallback((sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (!element) return false
-
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    element.classList.add('outline', 'outline-2', 'outline-clay-500')
-    setTimeout(() => {
-      element.classList.remove('outline', 'outline-2', 'outline-clay-500')
-    }, 2000)
-    return true
-  }, [])
-
-  const highlightSectionWhenReady = useCallback((sectionId: string, attemptsLeft = 24) => {
-    if (highlightSection(sectionId) || attemptsLeft <= 0) {
-      return
-    }
-
-    window.setTimeout(() => {
-      highlightSectionWhenReady(sectionId, attemptsLeft - 1)
-    }, 120)
-  }, [highlightSection])
-
-  const handleSelect = useCallback((item: SearchItem) => {
-    onClose()
-
-    const target = buildSearchTarget(item)
-    const needsNavigationState = hasSearchNavigationState(item)
-
-    if (item.sectionId && item.href === pathname && !needsNavigationState && highlightSection(item.sectionId)) {
-      return
-    }
-
-    router.push(target)
-
-    if (item.sectionId) {
-      window.setTimeout(() => {
-        highlightSectionWhenReady(item.sectionId!)
-      }, 80)
-    }
-  }, [highlightSection, highlightSectionWhenReady, onClose, pathname, router])
+  }, [isOpen, filteredResults, selectedIndex, onClose, handleSelect])
 
   const getTypeIcon = (type: SearchItemType) => {
     const Icon = typeIcons[type]

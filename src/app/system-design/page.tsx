@@ -417,9 +417,9 @@ export default function SystemDesignPage() {
                     </div>
                     <div className="space-y-3 text-sm text-ink-700 dark:text-ink-200">
                       <p className="font-medium text-ink-900 dark:text-ink-50">
-                        Say this out loud: "During a partition, you usually choose between consistency and availability."
+                        Say this out loud: &ldquo;During a partition, you usually choose between consistency and availability.&rdquo;
                       </p>
-                      <p><span className="font-semibold text-ink-900 dark:text-ink-50">Common mistake: </span>saying "just choose any 2 of 3" without mentioning that partitions are the actual trigger.</p>
+                      <p><span className="font-semibold text-ink-900 dark:text-ink-50">Common mistake: </span>saying &ldquo;just choose any 2 of 3&rdquo; without mentioning that partitions are the actual trigger.</p>
                       <p><span className="font-semibold text-ink-900 dark:text-ink-50">PACELC reminder: </span>outside partitions, modern interviews often care just as much about latency vs. consistency trade-offs.</p>
                     </div>
                   </div>

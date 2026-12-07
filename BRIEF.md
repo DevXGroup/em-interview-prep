@@ -20,5 +20,8 @@ Full design and content pass shipped: Evening Desk design system applied to ever
 ## Where it stands (2026-11-28)
 Fonts are self-hosted (`src/app/fonts/`, `next/font/local`), so a Google Fonts outage can no longer fail a production build (EM1, DECISIONS D-007).
 
+## Where it stands (2026-12-07)
+Upgraded to Next.js 16.4.6 and React 19.2.8 (from 14.2.35 / 18). `npm audit` went from 1 critical and 2 high to 0. Lint moved from `next lint` to the ESLint 9 CLI with a flat config (`eslint.config.mjs`). The company page reads its async `params` with `use()` and now returns a 404 for an unknown company instead of crashing. Repo cleaned for public promotion: the stray `.claude/worktrees/` copy and `tsconfig.tsbuildinfo` are no longer tracked; `.env*`, `.vercel` and `.claude/worktrees/` are ignored.
+
 ## What happens next
-See BACKLOG.md. Top item: Next.js 14 to 15 upgrade (audit flags a critical advisory on the 14.x line).
+See BACKLOG.md. Top item: the Concepts deep-dive track.
