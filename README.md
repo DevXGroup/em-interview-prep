@@ -51,8 +51,8 @@ Amazon content is limited to what Amazon publishes itself: amazon.jobs, aboutama
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 14.2 (App Router) |
-| UI | React 18 |
+| Framework | Next.js 16.4 (App Router) |
+| UI | React 19.2 |
 | Styling | Tailwind CSS 3.4 |
 | Motion | Framer Motion 11 |
 | Icons | lucide-react |
@@ -62,7 +62,7 @@ Amazon content is limited to what Amazon publishes itself: amazon.jobs, aboutama
 | Analytics | @vercel/analytics |
 | Language | TypeScript 5.3 |
 
-The Next.js major version is pinned at 14.2 deliberately for now; upgrading to 15 is the top open item in BACKLOG.md, tracked separately so it gets its own verification pass.
+Linting runs the ESLint 9 CLI (`npm run lint`) with the flat config in `eslint.config.mjs`.
 
 ## Getting started
 

@@ -40,3 +40,6 @@ Thumbs.db
 .tmp/
 .playwright-mcp/
 tsconfig.tsbuildinfo
+.vercel
+.env*
+.claude/worktrees/

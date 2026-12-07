@@ -1,5 +1,6 @@
 'use client'
 
+import { use } from 'react'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Clock, Star, Lightbulb, DollarSign, Users, AlertTriangle, Check, X } from 'lucide-react'
 import Link from 'next/link'
@@ -7,11 +8,12 @@ import { companyData, type CompanySlug } from '@/data/companies'
 import { LoopTimeline } from '@/components/companies/LoopTimeline'
 import { compensation, compensationCheckedOn } from '@/data/compensation'
 
-export default function CompanyPage({ params }: { params: { company: string } }) {
-  const slug = params.company.toLowerCase() as CompanySlug
+export default function CompanyPage({ params }: { params: Promise<{ company: string }> }) {
+  const { company } = use(params)
+  const slug = company.toLowerCase() as CompanySlug
   const data = companyData[slug]
-  const comp = compensation[data.slug]
   if (!data) notFound()
+  const comp = compensation[data.slug]
 
   return (
     <div className="min-h-screen px-4 pb-24 pt-10 sm:px-6 lg:px-8">
