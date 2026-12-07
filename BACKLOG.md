@@ -5,6 +5,11 @@ status: live
 updated: 2026-12-07
 health: active
 todos:
+  - id: oss-launch
+    priority: P1
+    title: "Open-source launch: social preview image, good-first-issue tickets, awesome-list PRs, Show HN"
+    why: "2026-12-07 repo polish done; traction needs the steps in powerkit/docs/OPEN-SOURCE-PLAN.md. Public posts need Max's yes."
+    owner: claude
   - id: concepts-deep-dive-track
     priority: P2
     title: "Concepts deep-dive track (caching, consistency/CAP, queues, indexing, concurrency, networking) framed as interview questions"

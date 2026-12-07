@@ -1,0 +1,21 @@
+name: Bug report
+description: Something on the site breaks or looks wrong
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you saw and what you expected
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Mac, Safari on iPhone

@@ -120,7 +120,7 @@ export default function SystemDesignPage() {
         <div className="mb-8 border-b border-ink-200 pb-8 dark:border-ink-800">
           <h1 className="text-4xl text-ink-900 dark:text-ink-50">System design</h1>
           <p className="mt-3 max-w-prose text-lg leading-relaxed text-ink-700 dark:text-ink-200">
-            4 deep-dive scenarios, step-by-step breakdowns, architecture patterns.
+            {scenarios.length} deep-dive scenarios, step-by-step breakdowns, architecture patterns.
           </p>
           <p className="mt-3 text-sm text-ink-600 dark:text-ink-300">
             <span className="font-mono tabular-nums">{covered}/{systemDesignItemIds.length}</span> covered
