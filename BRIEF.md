@@ -26,5 +26,8 @@ Upgraded to Next.js 16.4.6 and React 19.2.8 (from 14.2.35 / 18). `npm audit` wen
 ## Where it stands (2026-12-07)
 Open-source polish: MIT LICENSE file (GitHub detects it), README rewritten for first-time visitors with screenshots, quickstart and Deploy with Vercel; maintainer notes moved to docs/ARCHITECTURE.md; CONTRIBUTING (content rules incl. public sources only), SECURITY, issue and PR templates; CI workflow (lint + build) on every PR. System design header now counts scenarios from data. Launch steps: powerkit/docs/OPEN-SOURCE-PLAN.md.
 
+## Where it stands (2026-12-18)
+Security headers moved from `vercel.json` to `next.config.js` `headers()`: Vercel was not applying the `vercel.json` block to the prerendered home page (live `curl -I` showed HSTS only, while 404s and `/robots.txt` had them). The site now sends nosniff, `X-Frame-Options: DENY`, a referrer policy, a Permissions-Policy, a framing-only CSP, and pins `Access-Control-Allow-Origin` to the site instead of Vercel's default `*`.
+
 ## What happens next
 See BACKLOG.md. Top item: the Concepts deep-dive track.
