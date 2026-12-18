@@ -2,7 +2,7 @@
 project: em-interview-prep
 name: Interview Prep
 status: live
-updated: 2026-12-07
+updated: 2026-12-18
 health: active
 todos:
   - id: oss-launch
@@ -20,12 +20,21 @@ todos:
     title: "Move post-mount localStorage/matchMedia reads to useSyncExternalStore and restore react-hooks/set-state-in-effect to error"
     why: "D-011 keeps the rule at warn for 7 hydration-safe effects (ThemeProvider, roadmap, ScoreSheet, DebriefWorkbench, coding, SearchModal). Clearing them lets the rule guard new code."
     owner: claude
+  - id: script-csp
+    priority: P3
+    title: "Add a script/style CSP (Report-Only first) on top of the framing-only CSP"
+    why: "2026-12-18 header fix ships frame-ancestors/object-src/base-uri only. A full CSP needs a check of Vercel Analytics and Next inline scripts first."
+    owner: claude
   - id: roadmap-in-store
     priority: P3
     title: "Consider folding roadmap task ticks into the progress store"
     why: "Roadmap ticks live in their own localStorage key by design (DECISIONS D-004). Revisit only if readers ask for one reset button."
     owner: claude
 completed:
+  - id: serve-security-headers
+    done: 2026-12-18
+    outcome: "Headers moved from vercel.json to next.config.js headers(); vercel.json headers were skipped on the prerendered home page. Adds Permissions-Policy, framing-only CSP, ACAO pinned to the site. Local prod server and live curl -I checked. Audit: powerkit/docs/audits/2026-12-18-public-endpoint-abuse-audit.md."
+    docs: BRIEF.md
   - id: next-15-upgrade
     done: 2026-12-07
     outcome: "Went straight to Next.js 16.4.6 + React 19.2.8 + eslint-config-next 16.4.6 (ESLint 9 flat config). npm audit 1 critical + 2 high -> 0. Build, lint (0 errors) and a prod-server smoke of 8 routes + OG image pass. Company page uses use(params) and 404s on unknown slugs. Stray .claude/worktrees copy and tsbuildinfo untracked."
